@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
 
-export default function Subscribe({ session }: { session: Session }) {
+export default function Subscribe(_: { session: Session }) {
   return (
     <div className="min-h-screen bg-gray-950 flex items-center justify-center px-4">
       <div className="max-w-md w-full">
