@@ -35,7 +35,6 @@ export default function Training({ session }: { session: Session }) {
   }
 
   const availableYears = [...new Set(allQuestions.map(q => q.year).filter(Boolean))].sort()
-
   const filteredByYear = filterYear ? allQuestions.filter(q => q.year === Number(filterYear)) : allQuestions
 
   const startSession = () => {
@@ -79,12 +78,10 @@ export default function Training({ session }: { session: Session }) {
         <Link to="/" className="text-gray-500 text-sm block">Retour</Link>
         <h2 className="text-white text-2xl font-bold">{chapterName}</h2>
         <p className="text-gray-400">{allQuestions.length} questions disponibles</p>
-
         <div className="grid grid-cols-2 gap-2">
           <button onClick={() => setMode('training')} className={'px-4 py-3 rounded-lg border text-sm ' + (mode==='training' ? 'border-emerald-500 bg-emerald-900/30 text-white' : 'border-gray-700 text-gray-400')}>Entrainement</button>
           <button onClick={() => setMode('read')} className={'px-4 py-3 rounded-lg border text-sm ' + (mode==='read' ? 'border-emerald-500 bg-emerald-900/30 text-white' : 'border-gray-700 text-gray-400')}>Lecture / Papier</button>
         </div>
-
         {availableYears.length > 0 && (
           <div>
             <p className="text-gray-300 text-sm font-semibold mb-2">Filtrer par annee</p>
@@ -97,26 +94,22 @@ export default function Training({ session }: { session: Session }) {
             {filterYear && <p className="text-gray-500 text-xs mt-2">{filteredByYear.length} questions pour {filterYear}</p>}
           </div>
         )}
-
         {maxCount > 0 && (
           <div>
             <p className="text-gray-300 text-sm mb-2">Nombre de questions : {questionCount}</p>
             <input type="range" min={1} max={maxCount} value={questionCount} onChange={e => setQuestionCount(Number(e.target.value))} className="w-full accent-emerald-500" />
           </div>
         )}
-
         <label className="flex items-center gap-3 text-gray-300 text-sm cursor-pointer">
           <input type="checkbox" checked={shuffle} onChange={e => setShuffle(e.target.checked)} className="accent-emerald-500" />
           Melanger les questions
         </label>
-
         {mode === 'training' && (
           <div className="space-y-2">
             <button onClick={() => setCorrectionMode('immediate')} className={'w-full text-left px-4 py-3 rounded-lg border ' + (correctionMode==='immediate' ? 'border-emerald-500 bg-emerald-900/30 text-white' : 'border-gray-700 text-gray-400')}>Correction immediate</button>
             <button onClick={() => setCorrectionMode('end')} className={'w-full text-left px-4 py-3 rounded-lg border ' + (correctionMode==='end' ? 'border-emerald-500 bg-emerald-900/30 text-white' : 'border-gray-700 text-gray-400')}>Correction a la fin</button>
           </div>
         )}
-
         <button onClick={startSession} disabled={filteredByYear.length===0} className="w-full bg-emerald-500 text-white font-bold py-3 rounded-lg disabled:opacity-50">
           {mode === 'read' ? 'Voir les QCMs' : 'Commencer'}
         </button>
@@ -129,11 +122,10 @@ export default function Training({ session }: { session: Session }) {
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <button onClick={() => setStarted(false)} className="text-gray-500 hover:text-white text-sm">Retour</button>
-          <h2 className="text-white text-lg font-bold">{chapterName} {filterYear ? '— ' + filterYear : ''}</h2>
+          <h2 className="text-white text-lg font-bold">{chapterName}</h2>
           <span className="text-gray-400 text-sm">{questions.length} QCMs</span>
         </div>
-
-        <div className="space-y-6 mb-12">
+        <div className="space-y-6 mb-24">
           {questions.map((q, i) => (
             <div key={q.id} className="bg-gray-900 rounded-2xl p-6 border border-gray-800">
               {q.year && <span className="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded mb-3 inline-block">{q.year}</span>}
@@ -146,7 +138,7 @@ export default function Training({ session }: { session: Session }) {
                   return (
                     <div key={letter} className={'px-4 py-3 rounded-lg border text-sm ' + (isCorrect ? 'border-emerald-500 bg-emerald-900/20 text-white' : 'border-gray-700 text-gray-400')}>
                       <span className="font-bold mr-2">{letter}.</span>{opt}
-                      {isCorrect && <span className="ml-2 text-emerald-400 font-bold">✓</span>}
+                      {isCorrect && <span className="ml-2 text-emerald-400 font-bold">correct</span>}
                     </div>
                   )
                 })}
@@ -157,10 +149,9 @@ export default function Training({ session }: { session: Session }) {
             </div>
           ))}
         </div>
-
-        <div className="sticky bottom-6">
+        <div className="fixed bottom-6 left-0 right-0 px-4">
           <button onClick={() => setShowAnswers(!showAnswers)}
-            className={'w-full font-bold py-4 rounded-xl transition-colors ' + (showAnswers ? 'bg-gray-700 text-white' : 'bg-emerald-500 text-white')}>
+            className={'w-full max-w-3xl mx-auto block font-bold py-4 rounded-xl ' + (showAnswers ? 'bg-gray-700 text-white' : 'bg-emerald-500 text-white')}>
             {showAnswers ? 'Masquer les corrections' : 'Voir toutes les corrections'}
           </button>
         </div>
